@@ -1,0 +1,10 @@
+{
+  "name": "normal-meals",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Normal Meals planner with SQLite-backed persistence",
+  "scripts": {
+    "start": "node server.js",
+    "migrate": "./scripts/migrate-sqlite.sh ./data/normalmeals.db"
+  }
+}

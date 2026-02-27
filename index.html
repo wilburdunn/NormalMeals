@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Normal Meals Planner</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <h1>Normal Meals</h1>
+        <p class="app-subtitle">Your meals this week</p>
+      </header>
+
+      <section class="planner card">
+        <div class="section-title-row">
+          <h2>Meal Plan</h2>
+          <div class="planner-actions">
+            <label for="week-start">Start day</label>
+            <select id="week-start" aria-label="Select start day for meal plan">
+              <option value="Monday">Monday</option>
+              <option value="Tuesday">Tuesday</option>
+              <option value="Wednesday">Wednesday</option>
+              <option value="Thursday">Thursday</option>
+              <option value="Friday">Friday</option>
+              <option value="Saturday">Saturday</option>
+              <option value="Sunday">Sunday</option>
+            </select>
+            <label for="season">Season</label>
+            <select id="season" aria-label="Select season for meal plan">
+              <option value="summer">Summer</option>
+              <option value="fall">Autumn</option>
+              <option value="winter">Winter</option>
+              <option value="spring">Spring</option>
+            </select>
+            <button id="generate-list" type="button">OK: Generate Shopping List</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th class="not-required-col">Not required</th>
+                <th>Category</th>
+                <th>Meal</th>
+              </tr>
+            </thead>
+            <tbody id="planner-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="library card">
+        <div class="section-title-row">
+          <h2>Meal Library</h2>
+          <p id="library-count"></p>
+        </div>
+        <div class="library-controls">
+          <label for="library-type">Meal Type</label>
+          <select id="library-type"></select>
+          <label for="library-category">Category</label>
+          <select id="library-category"></select>
+          <label for="library-season">Season</label>
+          <select id="library-season"></select>
+        </div>
+        <ul id="library-list" class="library-list"></ul>
+
+        <details class="category-manager">
+          <summary>Manage categories</summary>
+          <div class="category-controls">
+            <label for="category-type">Meal Type</label>
+            <select id="category-type"></select>
+          </div>
+          <ul id="category-list" class="category-list"></ul>
+          <form id="category-form" class="category-form">
+            <label for="new-category-name">New category label</label>
+            <input id="new-category-name" type="text" required />
+            <button id="add-category" type="submit">Add Category</button>
+            <span id="category-status" class="category-status" aria-live="polite"></span>
+          </form>
+        </details>
+
+        <details class="recipe-manager">
+          <summary id="recipe-form-title">Add recipe</summary>
+          <form id="recipe-form" class="recipe-form">
+            <input id="recipe-id" type="hidden" />
+            <div class="recipe-grid">
+              <label for="recipe-name">Recipe Name</label>
+              <input id="recipe-name" type="text" required />
+
+              <label for="recipe-type">Meal Type</label>
+              <select id="recipe-type"></select>
+
+              <label for="recipe-category">Category</label>
+              <select id="recipe-category"></select>
+            </div>
+
+            <div class="season-fieldset">
+              <span>Seasons</span>
+              <label><input type="checkbox" class="recipe-season" value="spring" checked /> Spring</label>
+              <label><input type="checkbox" class="recipe-season" value="summer" checked /> Summer</label>
+              <label><input type="checkbox" class="recipe-season" value="fall" checked /> Autumn</label>
+              <label><input type="checkbox" class="recipe-season" value="winter" checked /> Winter</label>
+            </div>
+
+            <div class="ingredient-editor">
+              <div class="section-title-row">
+                <h4>Ingredients</h4>
+                <button id="add-ingredient" type="button">+ Add Ingredient</button>
+              </div>
+              <div id="ingredient-rows" class="ingredient-rows"></div>
+            </div>
+
+            <div class="recipe-actions">
+              <button id="save-recipe" type="submit">Add</button>
+              <button id="reset-recipe" type="button">Clear</button>
+              <span id="recipe-form-status" class="recipe-form-status" aria-live="polite"></span>
+            </div>
+          </form>
+        </details>
+      </section>
+
+      <section class="shopping card">
+        <div class="section-title-row">
+          <h2>Weekly Shopping List</h2>
+          <div class="shopping-actions">
+            <button id="copy-included" type="button" disabled>Copy Included Items</button>
+            <span id="copy-status" class="copy-status" aria-live="polite"></span>
+          </div>
+        </div>
+        <p id="shopping-summary">Choose meals and press OK to build the list.</p>
+        <ul id="shopping-list" class="shopping-list"></ul>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
